@@ -82,3 +82,22 @@ so they can be run from any working directory.
 ## License
 
 The code and the result files are released under the MIT License (see `LICENSE`).
+## Compound Korteweg–de Vries–Burgers equation (added in v1.1.0)
+
+| File | Purpose |
+|---|---|
+| `scripts/audit_ckdvb.py` | Exact-degree audit of the 122 cases of Table 7 for `U''' - nu U'' + a U U' + b U^2 U' - c U' = 0`, normalized to `nu = 1`, `b = 6`, with `a` and `c` unknown. Uses `scripts/search.py`. |
+| `scripts/verify_ckdvb.py` | Independent re-derivation of every case without the normalization of `Q` (all coefficients of `Q` unknown). |
+| `scripts/check_new_results.py` | Symbolic checks of Theorem 5.6 (Burgers), the Burgers Family I example, and the family (9.3) and kink (9.4) of Theorem 9.1. |
+| `results/results_ckdvb.jsonl` | Status and computing time of each of the 122 cases. |
+| `results/verify_ckdvb.jsonl` | Agreement of the independent re-derivation (122 of 122). |
+
+Run from any directory:
+
+```
+python3 scripts/audit_ckdvb.py 300
+python3 scripts/verify_ckdvb.py 300
+python3 scripts/check_new_results.py
+```
+
+Every case runs in under 10 seconds.
